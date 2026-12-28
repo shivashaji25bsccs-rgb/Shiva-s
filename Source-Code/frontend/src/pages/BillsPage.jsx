@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Upload, Download, Trash2, FileText, FolderOpen } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
 import { apiFetch } from '../api';
+
+const isNative = Capacitor.isNativePlatform();
 
 const CATEGORIES = ['Invoice', 'Receipt', 'Prescription', 'Medical Record', 'Other'];
 
@@ -155,7 +158,7 @@ export default function BillsPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   {b.file_path && (
-                    <a href={b.file_path} target="_blank" rel="noreferrer" className="text-xs text-paw-blue-700 hover:underline flex items-center gap-1">
+                    <a href={b.file_path} target={isNative ? undefined : '_blank'} download={isNative ? (b.file_name || 'document') : undefined} rel="noreferrer" className="text-xs text-paw-blue-700 hover:underline flex items-center gap-1">
                       <FileText className="w-3.5 h-3.5" /> {b.file_type || 'File'}
                     </a>
                   )}

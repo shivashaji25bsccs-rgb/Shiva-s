@@ -3,6 +3,8 @@ import {
   LayoutDashboard, PawPrint, ShieldCheck, BookOpen, Receipt,
   ClipboardCheck, Bell, LogOut, Menu, X
 } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
+import { App as CapacitorApp } from '@capacitor/app';
 import { apiFetch, getToken, setToken } from './api';
 import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
@@ -53,6 +55,23 @@ export default function App() {
   useEffect(() => {
     if (user) refreshUnread();
   }, [user]);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let listener;
+    CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+      if (mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      } else if (activeTab !== 'dashboard') {
+        setActiveTab('dashboard');
+      } else if (canGoBack) {
+        window.history.back();
+      } else {
+        CapacitorApp.exitApp();
+      }
+    }).then((handle) => { listener = handle; });
+    return () => { listener?.remove(); };
+  }, [activeTab, mobileMenuOpen]);
 
   const handleLogout = () => {
     setToken(null);

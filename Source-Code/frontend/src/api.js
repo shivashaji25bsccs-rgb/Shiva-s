@@ -1,3 +1,6 @@
+import { Capacitor } from '@capacitor/core';
+import { offlineFetch } from './offline/offlineApi';
+
 const API_BASE = '/api';
 
 export function getToken() {
@@ -17,7 +20,9 @@ export async function apiFetch(path, options = {}) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  const res = Capacitor.isNativePlatform()
+    ? await offlineFetch(path, { ...options, headers })
+    : await fetch(`${API_BASE}${path}`, { ...options, headers });
   const contentType = res.headers.get('content-type') || '';
   if (contentType.includes('text/csv')) {
     if (!res.ok) throw new Error('Export failed');

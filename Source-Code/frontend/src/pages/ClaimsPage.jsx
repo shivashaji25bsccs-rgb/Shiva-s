@@ -3,7 +3,10 @@ import {
   ClipboardCheck, Plus, FileText, AlertCircle, CheckCircle2,
   ListChecks, Upload, ArrowRight
 } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
 import { apiFetch } from '../api';
+
+const isNative = Capacitor.isNativePlatform();
 
 const STATUS_COLORS = {
   Submitted: 'bg-paw-blue-100 text-paw-blue-700',
@@ -252,7 +255,7 @@ export default function ClaimsPage({ onGoToBills }) {
                 {c.documents?.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {c.documents.map((doc) => (
-                      <a key={doc.id} href={doc.file_path} target="_blank" rel="noreferrer" className="text-xs px-2.5 py-1 rounded-lg bg-paw-blue-50 text-paw-blue-700 hover:underline flex items-center gap-1">
+                      <a key={doc.id} href={doc.file_path} target={isNative ? undefined : '_blank'} download={isNative ? (doc.file_name || 'document') : undefined} rel="noreferrer" className="text-xs px-2.5 py-1 rounded-lg bg-paw-blue-50 text-paw-blue-700 hover:underline flex items-center gap-1">
                         <FileText className="w-3 h-3" /> {doc.file_name}
                       </a>
                     ))}
