@@ -79,7 +79,7 @@ export default function PetsPage() {
         </div>
         <button
           onClick={openAdd}
-          className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold flex items-center gap-2 cursor-pointer transition"
+          className="px-4 py-2.5 rounded-xl bg-paw-blue-600 hover:bg-paw-blue-700 text-white text-sm font-semibold flex items-center gap-2 cursor-pointer transition"
         >
           <Plus className="w-4 h-4" /> Add Pet
         </button>
@@ -93,7 +93,7 @@ export default function PetsPage() {
           </div>
           <h3 className="font-bold text-slate-800 mb-1">No pets added yet</h3>
           <p className="text-sm text-slate-500 mb-4">Add your dog or cat to get personalized insurance guidance.</p>
-          <button onClick={openAdd} className="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold cursor-pointer">
+          <button onClick={openAdd} className="px-4 py-2 rounded-xl bg-paw-blue-600 text-white text-sm font-semibold cursor-pointer">
             Add Your First Pet
           </button>
         </div>
@@ -108,7 +108,7 @@ export default function PetsPage() {
               <div>
                 <div className="flex items-center gap-4 mb-4">
                   {pet.photo_url ? (
-                    <img src={pet.photo_url} alt={pet.name} className="w-16 h-16 rounded-2xl object-cover border border-teal-100" />
+                    <img src={pet.photo_url} alt={pet.name} className="w-16 h-16 rounded-2xl object-cover border border-paw-blue-100" />
                   ) : pet.species === 'Dog' ? (
                     <DogIllustration className="w-16 h-16" />
                   ) : (
@@ -116,7 +116,7 @@ export default function PetsPage() {
                   )}
                   <div>
                     <h3 className="text-lg font-bold text-slate-800">{pet.name}</h3>
-                    <span className="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700">
+                    <span className="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-paw-blue-50 text-paw-blue-700">
                       {pet.species} • {pet.gender}
                     </span>
                   </div>
@@ -134,7 +134,7 @@ export default function PetsPage() {
               </div>
 
               <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-slate-100" onClick={(e) => e.stopPropagation()}>
-                <button onClick={() => openEdit(pet)} className="p-2 rounded-lg text-slate-500 hover:bg-sky-50 hover:text-sky-600 cursor-pointer">
+                <button onClick={() => openEdit(pet)} className="p-2 rounded-lg text-slate-500 hover:bg-paw-blue-50 hover:text-paw-blue-600 cursor-pointer">
                   <Edit2 className="w-4 h-4" />
                 </button>
                 <button onClick={() => handleDelete(pet.id)} className="p-2 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer">
@@ -219,7 +219,7 @@ export default function PetsPage() {
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 rounded-xl border border-slate-200 text-sm cursor-pointer">Cancel</button>
-                <button type="submit" className="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold cursor-pointer">Save Pet</button>
+                <button type="submit" className="px-4 py-2 rounded-xl bg-paw-blue-600 text-white text-sm font-semibold cursor-pointer">Save Pet</button>
               </div>
             </form>
           </div>

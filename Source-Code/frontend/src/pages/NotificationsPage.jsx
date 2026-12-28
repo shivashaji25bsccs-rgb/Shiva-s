@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import { Bell, Check, Trash2, CalendarPlus } from 'lucide-react';
 import { apiFetch } from '../api';
 
-export default function NotificationsPage() {
+export default function NotificationsPage({ onChanged }) {
   const [notifications, setNotifications] = useState([]);
   const [form, setForm] = useState({ title: '', message: '', due_date: '', type: 'appointment' });
 
-  const load = () => apiFetch('/notifications').then((d) => setNotifications(d.notifications)).catch(console.error);
+  const load = () => apiFetch('/notifications').then((d) => {
+    setNotifications(d.notifications);
+    if (onChanged) onChanged();
+  }).catch(console.error);
 
   useEffect(() => {
     load();
@@ -41,7 +44,7 @@ export default function NotificationsPage() {
 
       <form onSubmit={handleAddReminder} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
         <h2 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <CalendarPlus className="w-4 h-4 text-teal-600" /> Add Vet Appointment or Renewal Reminder
+          <CalendarPlus className="w-4 h-4 text-paw-blue-600" /> Add Vet Appointment or Renewal Reminder
         </h2>
         <div className="grid sm:grid-cols-3 gap-3">
           <input required placeholder="Reminder Title *" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -49,7 +52,7 @@ export default function NotificationsPage() {
           <input type="date" value={form.due_date} onChange={(e) => setForm({ ...form, due_date: e.target.value })} className="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
         </div>
         <div className="flex justify-end">
-          <button type="submit" className="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold cursor-pointer">
+          <button type="submit" className="px-4 py-2 rounded-xl bg-paw-blue-600 text-white text-sm font-semibold cursor-pointer">
             Add Reminder
           </button>
         </div>
@@ -62,18 +65,18 @@ export default function NotificationsPage() {
           </div>
         ) : (
           notifications.map((n) => (
-            <div key={n.id} className={`p-4 rounded-2xl border flex items-start justify-between gap-4 ${n.is_read ? 'bg-white border-slate-200 opacity-75' : 'bg-teal-50/50 border-teal-200'}`}>
+            <div key={n.id} className={`p-4 rounded-2xl border flex items-start justify-between gap-4 ${n.is_read ? 'bg-white border-slate-200 opacity-75' : 'bg-paw-blue-50/50 border-paw-blue-200'}`}>
               <div className="flex items-start gap-3">
-                <Bell className={`w-4 h-4 mt-1 shrink-0 ${n.is_read ? 'text-slate-400' : 'text-teal-600'}`} />
+                <Bell className={`w-4 h-4 mt-1 shrink-0 ${n.is_read ? 'text-slate-400' : 'text-paw-blue-600'}`} />
                 <div>
                   <div className="font-bold text-sm text-slate-800">{n.title}</div>
                   <div className="text-xs text-slate-600 mt-0.5">{n.message}</div>
-                  {n.due_date && <div className="text-[11px] text-teal-700 font-semibold mt-1">Due: {n.due_date}</div>}
+                  {n.due_date && <div className="text-[11px] text-paw-blue-700 font-semibold mt-1">Due: {n.due_date}</div>}
                 </div>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
                 {!n.is_read && (
-                  <button onClick={() => markRead(n.id)} title="Mark as read" className="p-1.5 rounded-lg text-teal-600 hover:bg-teal-100 cursor-pointer">
+                  <button onClick={() => markRead(n.id)} title="Mark as read" className="p-1.5 rounded-lg text-paw-blue-600 hover:bg-paw-blue-100 cursor-pointer">
                     <Check className="w-4 h-4" />
                   </button>
                 )}

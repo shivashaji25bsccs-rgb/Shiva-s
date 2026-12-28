@@ -44,6 +44,7 @@ db.exec(`
     deductible REAL NOT NULL,
     reimbursement_pct INTEGER NOT NULL,
     annual_limit TEXT NOT NULL,
+    waiting_period_specific TEXT DEFAULT '',
     medical_coverage TEXT NOT NULL,
     exclusions TEXT NOT NULL,
     pros TEXT NOT NULL,
@@ -77,6 +78,7 @@ db.exec(`
     file_path TEXT DEFAULT '',
     file_name TEXT DEFAULT '',
     file_type TEXT DEFAULT '',
+    category TEXT DEFAULT 'Invoice',
     notes TEXT DEFAULT '',
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
@@ -92,6 +94,7 @@ db.exec(`
     amount REAL NOT NULL,
     status TEXT NOT NULL DEFAULT 'Submitted' CHECK(status IN ('Submitted', 'Under Review', 'Approved', 'Rejected', 'Completed')),
     submitted_date TEXT NOT NULL,
+    checklist TEXT DEFAULT '[]',
     missing_documents TEXT DEFAULT '',
     notes TEXT DEFAULT '',
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
@@ -129,15 +132,15 @@ if (planCount === 0) {
     INSERT INTO insurance_plans (
       provider_name, plan_name, species_supported, badge,
       monthly_premium, annual_premium, waiting_period_accident_days, waiting_period_illness_days,
-      deductible, reimbursement_pct, annual_limit, medical_coverage, exclusions, pros, cons, is_sample
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+      deductible, reimbursement_pct, annual_limit, waiting_period_specific, medical_coverage, exclusions, pros, cons, is_sample
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
   `);
 
   const samplePlans = [
     [
       'PawsFirst (Sample)', 'Essential Care', 'Both', 'Affordable',
       24.99, 275.00, 3, 14,
-      500, 70, '$5,000',
+      500, 70, '$5,000', 'Dental illness: 6 months',
       JSON.stringify(['Accidents & Emergencies', 'Broken Bones & Sprains', 'Toxic Ingestion', 'Diagnostic X-Rays']),
       JSON.stringify(['Pre-existing conditions', 'Routine wellness & vaccines', 'Dental cleanings', 'Breeding & pregnancy']),
       JSON.stringify(['Lowest monthly premium', 'Short 3-day accident waiting period', 'Covers both dogs and cats']),
@@ -146,7 +149,7 @@ if (planCount === 0) {
     [
       'VetShield (Sample)', 'Complete Protect', 'Both', 'Comprehensive',
       48.50, 540.00, 2, 14,
-      250, 80, '$15,000',
+      250, 80, '$15,000', 'Orthopedic: 6 months; Cancer: 12 months',
       JSON.stringify(['Accidents & Illnesses', 'Surgeries & Hospitalization', 'Hereditary & Congenital Conditions', 'Prescription Medications', 'Cancer Treatments']),
       JSON.stringify(['Pre-existing conditions', 'Cosmetic procedures', 'Elective surgeries', 'Grooming & boarding']),
       JSON.stringify(['Strong $15,000 annual limit', 'Covers hereditary & chronic conditions', '80% reimbursement rate']),
@@ -155,7 +158,7 @@ if (planCount === 0) {
     [
       'CanineGuard (Sample)', 'Active Dog Pro', 'Dog', 'Best for Dogs',
       54.00, 599.00, 1, 14,
-      200, 90, 'Unlimited',
+      200, 90, 'Unlimited', 'Orthopedic: 6 months (waivable with vet exam)',
       JSON.stringify(['Unlimited Accident & Illness', 'Cruciate Ligament (ACL) & Hip Dysplasia', 'Emergency Surgery', 'Physical Therapy & Rehab', 'Prescription Meds']),
       JSON.stringify(['Pre-existing conditions', '6-month orthopedic waiting period unless waived', 'Routine dental prophylaxis']),
       JSON.stringify(['Unlimited annual claim limit', '90% reimbursement rate', 'Tailored for active & large-breed dogs']),
@@ -164,7 +167,7 @@ if (planCount === 0) {
     [
       'WhiskerSafe (Sample)', 'Feline Wellness+', 'Cat', 'Best for Cats',
       31.00, 345.00, 2, 10,
-      250, 80, '$10,000',
+      250, 80, '$10,000', 'Dental illness: 6 months; Chronic kidney: 12 months',
       JSON.stringify(['Feline Illnesses (Kidney, Diabetes, UTI)', 'Accidents & Foreign Body Ingestion', 'Dental Illness & Extractions', 'Diagnostic Lab Work']),
       JSON.stringify(['Pre-existing conditions', 'Routine flea/tick prevention', 'Non-medical boarding']),
       JSON.stringify(['Shorter 10-day illness waiting period', 'Covers common feline chronic illnesses', 'Includes dental illness']),
@@ -173,7 +176,7 @@ if (planCount === 0) {
     [
       'TailoredPet (Sample)', 'Senior Companion', 'Both', 'Senior Friendly',
       62.00, 690.00, 3, 14,
-      300, 80, '$12,000',
+      300, 80, '$12,000', 'Cancer & arthritis: 12 months',
       JSON.stringify(['Senior Illness & Arthritis', 'Cancer & Chemotherapy', 'Diagnostics & MRI/CT', 'Hospitalization & ICU', 'Palliative Care']),
       JSON.stringify(['Pre-existing conditions diagnosed before enrollment', 'Experimental treatments']),
       JSON.stringify(['No upper age limit for enrollment', 'Covers arthritis & chronic senior care', 'Includes MRI/CT diagnostics']),
@@ -184,6 +187,32 @@ if (planCount === 0) {
   for (const plan of samplePlans) {
     insertPlan.run(...plan);
   }
+}
+
+// Safe additive migrations for databases created by earlier versions of PawCover
+function addColumnIfMissing(table, column, definition) {
+  const columns = db.prepare(`PRAGMA table_info(${table})`).all();
+  if (!columns.some((c) => c.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
+}
+
+addColumnIfMissing('insurance_plans', 'waiting_period_specific', "TEXT DEFAULT ''");
+addColumnIfMissing('vet_bills', 'category', "TEXT DEFAULT 'Invoice'");
+addColumnIfMissing('claims', 'checklist', "TEXT DEFAULT '[]'");
+
+const specificWaitingByPlan = {
+  'Essential Care': 'Dental illness: 6 months',
+  'Complete Protect': 'Orthopedic: 6 months; Cancer: 12 months',
+  'Active Dog Pro': 'Orthopedic: 6 months (waivable with vet exam)',
+  'Feline Wellness+': 'Dental illness: 6 months; Chronic kidney: 12 months',
+  'Senior Companion': 'Cancer & arthritis: 12 months',
+};
+const backfill = db.prepare(
+  "UPDATE insurance_plans SET waiting_period_specific = ? WHERE plan_name = ? AND (waiting_period_specific IS NULL OR waiting_period_specific = '')"
+);
+for (const [planName, value] of Object.entries(specificWaitingByPlan)) {
+  backfill.run(value, planName);
 }
 
 module.exports = db;

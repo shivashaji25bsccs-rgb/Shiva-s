@@ -32,10 +32,10 @@ export default function AuthPage({ onAuthSuccess }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-sky-50 to-emerald-50 flex items-center justify-center p-4">
-      <div className="max-w-5xl w-full bg-white rounded-3xl shadow-xl overflow-hidden grid md:grid-cols-2 border border-teal-100">
+    <div className="min-h-screen bg-gradient-to-br from-paw-blue-50 via-paw-blue-50 to-paw-mint-50 flex items-center justify-center p-4">
+      <div className="max-w-5xl w-full bg-white rounded-3xl shadow-xl overflow-hidden grid md:grid-cols-2 border border-paw-blue-100">
         {/* Left Hero */}
-        <div className="bg-gradient-to-br from-teal-600 to-teal-700 text-white p-8 md:p-10 flex flex-col justify-between">
+        <div className="bg-gradient-to-br from-paw-blue-600 to-paw-blue-700 text-white p-8 md:p-10 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2.5 mb-6">
               <div className="bg-white/20 p-2 rounded-xl">
@@ -46,7 +46,7 @@ export default function AuthPage({ onAuthSuccess }) {
             <h1 className="text-3xl font-bold leading-tight mb-3">
               Smart Pet Insurance, Made Simple.
             </h1>
-            <p className="text-teal-100 text-sm leading-relaxed mb-6">
+            <p className="text-paw-blue-100 text-sm leading-relaxed mb-6">
               Compare plans side-by-side, understand hidden exclusions with AI, organize vet bills, and track claims in one stress-free dashboard.
             </p>
             <div className="flex items-center gap-4 mb-6">
@@ -55,17 +55,17 @@ export default function AuthPage({ onAuthSuccess }) {
             </div>
           </div>
 
-          <div className="space-y-3 text-sm text-teal-50">
+          <div className="space-y-3 text-sm text-paw-blue-50">
             <div className="flex items-center gap-2.5">
-              <Sparkles className="w-4 h-4 text-emerald-300 shrink-0" />
+              <Sparkles className="w-4 h-4 text-paw-mint-300 shrink-0" />
               <span>AI-powered plain-English policy explanations</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <FileText className="w-4 h-4 text-sky-300 shrink-0" />
+              <FileText className="w-4 h-4 text-paw-blue-300 shrink-0" />
               <span>Vet bill & claim document vault (PDF, JPG, PNG)</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <Bell className="w-4 h-4 text-emerald-300 shrink-0" />
+              <Bell className="w-4 h-4 text-paw-mint-300 shrink-0" />
               <span>Renewal, claim status & vet appointment alerts</span>
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function AuthPage({ onAuthSuccess }) {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Alex Johnson"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-paw-blue-500 text-sm"
                 />
               </div>
             )}
@@ -109,7 +109,7 @@ export default function AuthPage({ onAuthSuccess }) {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="alex@example.com"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-paw-blue-500 text-sm"
               />
             </div>
 
@@ -122,7 +122,7 @@ export default function AuthPage({ onAuthSuccess }) {
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
                 placeholder="Minimum 6 characters"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-paw-blue-500 text-sm"
               />
             </div>
 
@@ -135,7 +135,7 @@ export default function AuthPage({ onAuthSuccess }) {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="(555) 123-4567"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-paw-blue-500 text-sm"
                   />
                 </div>
                 <div>
@@ -145,7 +145,7 @@ export default function AuthPage({ onAuthSuccess }) {
                     value={form.address}
                     onChange={(e) => setForm({ ...form, address: e.target.value })}
                     placeholder="Austin, TX"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-paw-blue-500 text-sm"
                   />
                 </div>
               </div>
@@ -154,7 +154,7 @@ export default function AuthPage({ onAuthSuccess }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition cursor-pointer disabled:opacity-60"
+              className="w-full py-2.5 rounded-xl bg-paw-blue-600 hover:bg-paw-blue-700 text-white font-semibold text-sm transition cursor-pointer disabled:opacity-60"
             >
               {loading ? 'Please wait...' : isLogin ? 'Sign In' : 'Create Account'}
             </button>
@@ -165,7 +165,7 @@ export default function AuthPage({ onAuthSuccess }) {
             <button
               type="button"
               onClick={() => { setIsLogin(!isLogin); setError(''); }}
-              className="text-teal-600 font-semibold hover:underline cursor-pointer"
+              className="text-paw-blue-600 font-semibold hover:underline cursor-pointer"
             >
               {isLogin ? 'Register' : 'Sign In'}
             </button>
