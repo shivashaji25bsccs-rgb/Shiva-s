@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paw-blue-50: #F0F8FE;
+  --color-paw-blue-100: #DCEEFB;
+  --color-paw-blue-200: #B9DDF7;
+  --color-paw-blue-300: #8FC7F0;
+  --color-paw-blue-400: #68AFE6;
+  --color-paw-blue-500: #4F9BD6;
+  --color-paw-blue-600: #3B83BF;
+  --color-paw-blue-700: #2F6A9E;
+  --color-paw-blue-800: #26567F;
+
+  --color-paw-mint-50: #EDFBF4;
+  --color-paw-mint-100: #D3F5E5;
+  --color-paw-mint-200: #A8E9CC;
+  --color-paw-mint-300: #74D8B0;
+  --color-paw-mint-400: #49C494;
+  --color-paw-mint-500: #2DA97A;
+  --color-paw-mint-600: #228964;
+  --color-paw-mint-700: #1C6D50;
+
+  --color-paw-orange-50: #FFF6EC;
+  --color-paw-orange-100: #FFE8D2;
+  --color-paw-orange-200: #FDD2A8;
+  --color-paw-orange-300: #FBB678;
+  --color-paw-orange-400: #F59A52;
+  --color-paw-orange-500: #E98038;
+  --color-paw-orange-600: #CC6728;
+  --color-paw-orange-700: #A55122;
+}
+
+@layer base {
+  body {
+    font-family: 'Nunito', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F7FBFE;
+    color: #1E3448;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "pawcover-local-host",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local host launcher for PawCover (backend + frontend)",
+  "scripts": {
+    "dev": "node scripts/local-host.js",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
+  }
+}

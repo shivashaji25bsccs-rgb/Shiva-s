@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawCover — Your Pet's Health. Our Priority.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar / Nav -->
+    <aside class="sidebar">
+      <div class="brand" onclick="showPage('home')">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="#EAF6FB"/>
+            <ellipse cx="24" cy="24" rx="4.5" ry="5" fill="#6BAFD6"/>
+            <ellipse cx="40" cy="24" rx="4.5" ry="5" fill="#6BAFD6"/>
+            <ellipse cx="17" cy="33" rx="3.8" ry="4.2" fill="#7ED9B9"/>
+            <ellipse cx="47" cy="33" rx="3.8" ry="4.2" fill="#7ED9B9"/>
+            <path d="M32 46c-6 0-11-4.5-11-9.5 0-3.5 2.8-5.5 5.5-6.5 1.8-.7 3.8-1 5.5-1s3.7.3 5.5 1c2.7 1 5.5 3 5.5 6.5 0 5-5 9.5-11 9.5z" fill="#F4A261"/>
+            <circle cx="29" cy="36" r="1.5" fill="#fff"/>
+            <circle cx="35" cy="36" r="1.5" fill="#fff"/>
+            <path d="M30 40c1.2 1.2 2.8 1.2 4 0" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">PawCover</div>
+          <div class="brand-tag">Pet insurance, simplified</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home" onclick="showPage('home')"><span class="nav-icon">🏠</span><span>Home</span></button>
+        <button class="nav-item" data-page="dashboard" onclick="showPage('dashboard')"><span class="nav-icon">📊</span><span>Dashboard</span></button>
+        <button class="nav-item" data-page="pets" onclick="showPage('pets')"><span class="nav-icon">🐾</span><span>My Pets</span></button>
+        <button class="nav-item" data-page="compare" onclick="showPage('compare')"><span class="nav-icon">⚖️</span><span>Compare Plans</span></button>
+        <button class="nav-item" data-page="assistant" onclick="showPage('assistant')"><span class="nav-icon">🤖</span><span>AI Assistant</span></button>
+        <button class="nav-item" data-page="bills" onclick="showPage('bills')"><span class="nav-icon">🧾</span><span>Vet Bills</span></button>
+        <button class="nav-item" data-page="claims" onclick="showPage('claims')"><span class="nav-icon">📋</span><span>Claims</span></button>
+        <button class="nav-item" data-page="settings" onclick="showPage('settings')"><span class="nav-icon">⚙️</span><span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill" onclick="showPage('auth')">
+          <div class="avatar">S</div>
+          <div class="user-pill-text">
+            <div class="user-pill-name" id="sidebarUserName">Guest</div>
+            <div class="user-pill-sub" id="sidebarUserSub">Sign in / Register</div>
+          </div>
+        </div>
+        <p class="sidebar-note">Your Pet's Health. Our Priority.</p>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Welcome to PawCover</p>
+          <h1 class="page-title" id="pageTitle">Home</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-badge" title="This localhost preview uses sample/demo data">Demo preview</span>
+          <button class="btn btn-primary btn-sm" onclick="showPage('compare')">Compare Plans</button>
+        </div>
+      </header>
+
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="hero-kicker">Smart protection for dogs & cats</p>
+            <h2 class="hero-heading">Protect Your Pets.<br><span class="text-blue">Secure Their Future.</span></h2>
+            <p class="hero-sub">Compare pet insurance plans, understand coverage, and manage veterinary expenses—all in one place with PawCover.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="showPage('compare')">Compare Insurance Plans</button>
+              <button class="btn btn-secondary" onclick="showPage('pets'); openPetForm();">Add Your Pet</button>
+              <button class="btn btn-ghost" onclick="showPage('assistant')">Ask AI Assistant</button>
+            </div>
+            <div class="hero-trust">
+              <span>🐶 Dogs & Cats</span>
+              <span>🔒 Secure & private</span>
+              <span>✨ Easy to understand</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-card-visual">
+              <div class="pet-illustration">
+                <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dog and cat illustration">
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#EAF6FB"/>
+                      <stop offset="100%" stop-color="#F6FBF9"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="320" height="280" rx="28" fill="url(#sky)"/>
+                  <circle cx="250" cy="70" r="34" fill="#FFF3E0" />
+                  <circle cx="250" cy="70" r="26" fill="#F4A261" opacity="0.25"/>
+                  <!-- ground -->
+                  <ellipse cx="160" cy="235" rx="130" ry="22" fill="#DDF3EA"/>
+                  <!-- dog -->
+                  <g transform="translate(58,95)">
+                    <ellipse cx="55" cy="95" rx="52" ry="38" fill="#F2C9A0"/>
+                    <ellipse cx="55" cy="102" rx="38" ry="28" fill="#FBE3CC"/>
+                    <circle cx="55" cy="45" r="34" fill="#F2C9A0"/>
+                    <ellipse cx="38" cy="18" rx="12" ry="20" fill="#D9A97A"/>
+                    <ellipse cx="72" cy="18" rx="12" ry="20" fill="#D9A97A"/>
+                    <circle cx="44" cy="42" r="4" fill="#3D3D3D"/>
+                    <circle cx="66" cy="42" r="4" fill="#3D3D3D"/>
+                    <circle cx="45.5" cy="40.5" r="1.5" fill="#fff"/>
+                    <circle cx="67.5" cy="40.5" r="1.5" fill="#fff"/>
+                    <ellipse cx="55" cy="54" rx="7" ry="5" fill="#3D3D3D"/>
+                    <path d="M49 60 Q55 67 61 60" stroke="#3D3D3D" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <circle cx="36" cy="54" r="5" fill="#F4AFA0" opacity="0.5"/>
+                    <circle cx="74" cy="54" r="5" fill="#F4AFA0" opacity="0.5"/>
+                    <rect x="18" y="120" width="14" height="28" rx="7" fill="#E6B88A"/>
+                    <rect x="78" y="120" width="14" height="28" rx="7" fill="#E6B88A"/>
+                    <path d="M100 90 Q125 75 118 100" stroke="#E6B88A" stroke-width="10" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="55" cy="90" rx="10" ry="7" fill="#7ED9B9" opacity="0.9"/>
+                    <circle cx="55" cy="90" r="3" fill="#fff" opacity="0.9"/>
+                  </g>
+                  <!-- cat -->
+                  <g transform="translate(170,105)">
+                    <ellipse cx="50" cy="90" rx="44" ry="34" fill="#9FC5D8"/>
+                    <ellipse cx="50" cy="97" rx="32" ry="24" fill="#D7EBF3"/>
+                    <circle cx="50" cy="42" r="30" fill="#9FC5D8"/>
+                    <polygon points="24,28 18,2 42,18" fill="#9FC5D8"/>
+                    <polygon points="76,28 82,2 58,18" fill="#9FC5D8"/>
+                    <polygon points="27,26 24,10 40,20" fill="#F4CFCF"/>
+                    <polygon points="73,26 76,10 60,20" fill="#F4CFCF"/>
+                    <circle cx="40" cy="40" r="3.5" fill="#3D3D3D"/>
+                    <circle cx="60" cy="40" r="3.5" fill="#3D3D3D"/>
+                    <circle cx="41.2" cy="38.7" r="1.3" fill="#fff"/>
+                    <circle cx="61.2" cy="38.7" r="1.3" fill="#fff"/>
+                    <ellipse cx="50" cy="50" rx="5" ry="3.8" fill="#F4AFA0"/>
+                    <path d="M46 54 Q50 58 54 54" stroke="#3D3D3D" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                    <line x1="22" y1="48" x2="36" y2="51" stroke="#7A9AAA" stroke-width="1.2"/>
+                    <line x1="22" y1="54" x2="36" y2="54" stroke="#7A9AAA" stroke-width="1.2"/>
+                    <line x1="64" y1="51" x2="78" y2="48" stroke="#7A9AAA" stroke-width="1.2"/>
+                    <line x1="64" y1="54" x2="78" y2="54" stroke="#7A9AAA" stroke-width="1.2"/>
+                    <path d="M94 95 Q120 100 112 75" stroke="#9FC5D8" stroke-width="10" fill="none" stroke-linecap="round"/>
+                    <rect x="20" y="114" width="13" height="26" rx="6.5" fill="#8AB5C9"/>
+                    <rect x="67" y="114" width="13" height="26" rx="6.5" fill="#8AB5C9"/>
+                  </g>
+                  <!-- shield badge -->
+                  <g transform="translate(228,150)">
+                    <path d="M28 0 L52 10 L52 32 C52 48 40 58 28 64 C16 58 4 48 4 32 L4 10 Z" fill="#7ED9B9"/>
+                    <path d="M20 32 L26 38 L38 24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="floating-note note-a">
+                <span class="note-dot green"></span>
+                <div><strong>Coverage made clear</strong><div class="note-small">Simple explanations, no jargon</div></div>
+              </div>
+              <div class="floating-note note-b">
+                <span class="note-dot orange"></span>
+                <div><strong>Plans compared</strong><div class="note-small">Premiums, waiting periods & more</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card" onclick="showPage('pets')">
+            <div class="feature-icon blue">🐾</div>
+            <h3>Pet Profiles</h3>
+            <p>Add your dogs and cats, track medical history, and keep details in one place.</p>
+          </div>
+          <div class="feature-card" onclick="showPage('compare')">
+            <div class="feature-icon mint">⚖️</div>
+            <h3>Plan Comparison</h3>
+            <p>Compare premiums, waiting periods, coverage limits, and exclusions side by side.</p>
+          </div>
+          <div class="feature-card" onclick="showPage('assistant')">
+            <div class="feature-icon orange">🤖</div>
+            <h3>AI Insurance Assistant</h3>
+            <p>Get plain-English answers about policies, claims, and what fits your pet.</p>
+          </div>
+          <div class="feature-card" onclick="showPage('bills')">
+            <div class="feature-icon blue">🧾</div>
+            <h3>Vet Bill Management</h3>
+            <p>Store bills and receipts by pet and date for a clear medical expense history.</p>
+          </div>
+          <div class="feature-card" onclick="showPage('claims')">
+            <div class="feature-icon mint">📋</div>
+            <h3>Claim Tracking</h3>
+            <p>Submit claims, upload documents, and track status from submitted to approved.</p>
+          </div>
+          <div class="feature-card" onclick="showPage('dashboard')">
+            <div class="feature-icon orange">📊</div>
+            <h3>Smart Dashboard</h3>
+            <p>See pets, policies, expenses, and reminders at a glance.</p>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h3>Ready to find the right cover for your pet?</h3>
+            <p>Add a pet profile and get a recommendation based on age, budget, and coverage needs.</p>
+          </div>
+          <button class="btn btn-primary" onclick="showPage('pets'); openPetForm();">Add Your Pet</button>
+        </div>
+      </section>
+      <!-- DASHBOARD -->
+      <section class="page" id="page-dashboard">
+        <div class="section-header">
+          <div>
+            <h2>Your pet insurance overview</h2>
+            <p>Track pets, policies, expenses, and claims in one place.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="showPage('pets'); openPetForm();">+ Add pet</button>
+        </div>
+
+        <div class="grid-4 mb-20">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Registered pets</span><div class="stat-icon blue">🐾</div></div>
+            <div class="stat-value" id="statPets">2</div>
+            <div class="stat-meta">Dogs & cats covered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Active policies</span><div class="stat-icon mint">🛡️</div></div>
+            <div class="stat-value" id="statPolicies">1</div>
+            <div class="stat-meta up">1 renewal coming up</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Monthly insurance</span><div class="stat-icon orange">💳</div></div>
+            <div class="stat-value" id="statMonthly">₹1,499</div>
+            <div class="stat-meta">Estimated monthly total</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Vet expenses (YTD)</span><div class="stat-icon blue">🧾</div></div>
+            <div class="stat-value" id="statVet">₹8,450</div>
+            <div class="stat-meta">From saved bills</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3 class="panel-title">Claims summary</h3>
+            <p class="panel-sub">Recent claim activity for your pets.</p>
+            <div class="grid-3 gap-16">
+              <div class="stat-card" style="padding:18px;">
+                <div class="stat-label">Pending</div>
+                <div class="stat-value" style="font-size:1.6rem; margin-top:8px; color:#D8833F;" id="statPendingClaims">1</div>
+              </div>
+              <div class="stat-card" style="padding:18px;">
+                <div class="stat-label">Approved</div>
+                <div class="stat-value" style="font-size:1.6rem; margin-top:8px; color:#3E9D7A;" id="statApprovedClaims">1</div>
+              </div>
+              <div class="stat-card" style="padding:18px;">
+                <div class="stat-label">Completed</div>
+                <div class="stat-value" style="font-size:1.6rem; margin-top:8px; color:#5F93B5;" id="statCompletedClaims">2</div>
+              </div>
+            </div>
+            <div class="mt-20">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Claim</th><th>Pet</th><th>Status</th><th>Amount</th></tr></thead>
+                  <tbody id="dashboardClaimsTable">
+                    <tr><td class="td-strong">CLM-1024</td><td>Bruno</td><td><span class="badge orange">Under Review</span></td><td>₹4,200</td></tr>
+                    <tr><td class="td-strong">CLM-1018</td><td>Mochi</td><td><span class="badge mint">Approved</span></td><td>₹2,850</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Upcoming reminders</h3>
+            <p class="panel-sub">Renewals and actions that need attention.</p>
+            <div class="settings-list" id="remindersList">
+              <div class="setting-row">
+                <div>
+                  <h4>Policy renewal — Bruno</h4>
+                  <p>PawSafe Basic (sample) renews on 15 Jan 2027</p>
+                </div>
+                <span class="badge orange">Upcoming</span>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h4>Vaccination record upload</h4>
+                  <p>Add Mochi's latest vaccination bill for your records</p>
+                </div>
+                <span class="badge blue">To do</span>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h4>Claim document</h4>
+                  <p>CLM-1024 may need the original invoice copy</p>
+                </div>
+                <span class="badge red">Action needed</span>
+              </div>
+            </div>
+            <div class="mt-20">
+              <button class="btn btn-ghost btn-sm" onclick="showPage('claims')">View all claims</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PETS -->
+      <section class="page" id="page-pets">
+        <div class="section-header">
+          <div>
+            <h2>Pet profiles</h2>
+            <p>Manage your dogs and cats. Profiles help personalize plan recommendations.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openPetForm()">+ Add your pet</button>
+        </div>
+
+        <div class="pet-grid" id="petGrid">
+          <!-- rendered by JS -->
+        </div>
+
+        <div class="panel mt-24" id="petFormPanel" style="display:none;">
+          <div class="section-header" style="margin-bottom:16px;">
+            <div>
+              <h3 class="panel-title" id="petFormTitle">Add a pet</h3>
+              <p class="panel-sub" style="margin-bottom:0;">Enter your pet's details to get better insurance recommendations.</p>
+            </div>
+            <button class="btn-icon" onclick="closePetForm()">Close</button>
+          </div>
+          <form id="petForm" onsubmit="savePet(event)">
+            <input type="hidden" id="petId" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="petName">Pet name *</label>
+                <input id="petName" type="text" placeholder="e.g., Bruno" required />
+              </div>
+              <div class="field">
+                <label for="petType">Pet type *</label>
+                <select id="petType" required>
+                  <option value="Dog">Dog</option>
+                  <option value="Cat">Cat</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="petBreed">Breed *</label>
+                <input id="petBreed" type="text" placeholder="e.g., Golden Retriever" required />
+              </div>
+              <div class="field">
+                <label for="petAge">Age (years) *</label>
+                <input id="petAge" type="number" min="0" max="30" step="0.1" placeholder="e.g., 3" required />
+              </div>
+              <div class="field">
+                <label for="petGender">Gender</label>
+                <select id="petGender">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="petPhoto">Pet photo</label>
+                <input id="petPhoto" type="file" accept="image/*" />
+                <div class="field-hint">Optional. Photos are kept locally in this demo.</div>
+              </div>
+              <div class="field full">
+                <label for="petMedical">Medical history</label>
+                <textarea id="petMedical" placeholder="Allergies, past conditions, surgeries, medications..."></textarea>
+              </div>
+            </div>
+            <div id="petFormError" class="error-msg" style="margin-top:10px;"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save pet</button>
+              <button type="button" class="btn btn-ghost" onclick="closePetForm()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <!-- COMPARE -->
+      <section class="page" id="page-compare">
+        <div class="section-header">
+          <div>
+            <h2>Compare insurance plans</h2>
+            <p>Side-by-side sample plans to help you understand premiums, waiting periods, coverage, and exclusions.</p>
+          </div>
+        </div>
+
+        <div class="recommendation-box" id="recommendationBox">
+          <h3>✨ Recommended for your pet</h3>
+          <p id="recommendationText">Based on your profile (Bruno, Dog, 3 years, budget ₹1,500/mo), <strong>PawSafe Basic (Sample)</strong> offers a good balance of monthly cost, accident/illness cover, and a manageable waiting period. Review exclusions before choosing any plan.</p>
+          <div class="rec-pills" id="recommendationPills">
+            <span class="rec-pill">Fits budget</span>
+            <span class="rec-pill">Accident + illness</span>
+            <span class="rec-pill">Good for young adult dogs</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="compare-controls">
+            <div class="field">
+              <label for="comparePet">Pet</label>
+              <select id="comparePet" onchange="updateRecommendation()">
+                <option value="Bruno">Bruno (Dog, 3 yrs)</option>
+                <option value="Mochi">Mochi (Cat, 2 yrs)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="compareBudget">Monthly budget (₹)</label>
+              <select id="compareBudget" onchange="updateRecommendation()">
+                <option value="1000">Up to ₹1,000</option>
+                <option value="1500" selected>Up to ₹1,500</option>
+                <option value="2500">Up to ₹2,500</option>
+                <option value="5000">Up to ₹5,000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="compareCoverage">Priority coverage</label>
+              <select id="compareCoverage" onchange="updateRecommendation()">
+                <option value="balanced" selected>Balanced</option>
+                <option value="accident">Accident focus</option>
+                <option value="illness">Illness & surgery</option>
+                <option value="comprehensive">Comprehensive</option>
+              </select>
+            </div>
+            <div class="field" style="flex:0 0 auto; min-width:auto;">
+              <label>&nbsp;</label>
+              <button class="btn btn-primary" onclick="updateRecommendation()">Update recommendation</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th style="min-width:190px;">Feature</th>
+                  <th class="plan-col">
+                    <div class="plan-head">
+                      <span class="plan-name">PawSafe Basic</span>
+                      <span class="plan-provider">Sample plan</span>
+                      <span class="recommend-badge badge mint" id="rec-badge-basic">Recommended</span>
+                    </div>
+                  </th>
+                  <th class="plan-col">
+                    <div class="plan-head">
+                      <span class="plan-name">PawSafe Plus</span>
+                      <span class="plan-provider">Sample plan</span>
+                      <span class="recommend-badge badge gray" id="rec-badge-plus">Good value</span>
+                    </div>
+                  </th>
+                  <th class="plan-col">
+                    <div class="plan-head">
+                      <span class="plan-name">PawShield Premium</span>
+                      <span class="plan-provider">Sample plan</span>
+                      <span class="recommend-badge badge gray" id="rec-badge-premium">Comprehensive</span>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">Monthly premium</td>
+                  <td class="plan-col"><div class="plan-price">₹999 <span>/mo</span></div><div class="note-small">₹11,988 / year</div></td>
+                  <td class="plan-col"><div class="plan-price">₹1,499 <span>/mo</span></div><div class="note-small">₹17,988 / year</div></td>
+                  <td class="plan-col"><div class="plan-price">₹2,299 <span>/mo</span></div><div class="note-small">₹27,588 / year</div></td>
+                </tr>
+                <tr><td class="row-label">Annual coverage limit</td><td class="plan-col td-strong">₹1,00,000</td><td class="plan-col td-strong">₹2,00,000</td><td class="plan-col td-strong">₹5,00,000</td></tr>
+                <tr><td class="row-label">Waiting period (accident)</td><td class="plan-col">15 days</td><td class="plan-col">15 days</td><td class="plan-col">7 days</td></tr>
+                <tr><td class="row-label">Waiting period (illness)</td><td class="plan-col">30 days</td><td class="plan-col">30 days</td><td class="plan-col">20 days</td></tr>
+                <tr><td class="row-label">Accident cover</td><td class="plan-col"><span class="check">✔</span></td><td class="plan-col"><span class="check">✔</span></td><td class="plan-col"><span class="check">✔</span></td></tr>
+                <tr><td class="row-label">Illness cover</td><td class="plan-col"><span class="check">✔</span></td><td class="plan-col"><span class="check">✔</span></td><td class="plan-col"><span class="check">✔</span></td></tr>
+                <tr><td class="row-label">Surgery / hospitalization</td><td class="plan-col"><span class="check">✔</span></td><td class="plan-col"><span class="check">✔</span></td><td class="plan-col"><span class="check">✔</span></td></tr>
+                <tr><td class="row-label">Medication</td><td class="plan-col"><span class="cross">—</span></td><td class="plan-col"><span class="check">✔</span></td><td class="plan-col"><span class="check">✔</span></td></tr>
+                <tr><td class="row-label">Routine checkups</td><td class="plan-col"><span class="cross">—</span></td><td class="plan-col"><span class="cross">—</span></td><td class="plan-col"><span class="check">✔</span></td></tr>
+                <tr><td class="row-label">Common exclusions</td><td class="plan-col" style="font-size:0.8rem;">Pre-existing conditions, cosmetic procedures</td><td class="plan-col" style="font-size:0.8rem;">Pre-existing conditions, breeding costs</td><td class="plan-col" style="font-size:0.8rem;">Pre-existing conditions (as declared)</td></tr>
+                <tr><td class="row-label">Best for</td><td class="plan-col" style="font-size:0.82rem;">Budget-conscious pet parents</td><td class="plan-col" style="font-size:0.82rem;">Balanced cover & value</td><td class="plan-col" style="font-size:0.82rem;">Maximum peace of mind</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="compare-note">
+            <strong>Sample data disclaimer:</strong> Plans shown are demo/sample plans for the PawCover preview. Real provider names, premiums, waiting periods, exclusions, and coverage terms vary by insurer and policy. Always verify official policy documents before purchasing.
+          </div>
+        </div>
+      </section>
+      <!-- ASSISTANT -->
+      <section class="page" id="page-assistant">
+        <div class="section-header">
+          <div>
+            <h2>AI Insurance Assistant</h2>
+            <p>Ask about coverage, waiting periods, claims, and which sample plan fits your pet.</p>
+          </div>
+        </div>
+
+        <div class="chat-layout">
+          <div class="panel chat-panel">
+            <h3 class="panel-title">Chat with PawCover Assistant</h3>
+            <p class="panel-sub">Friendly guidance in plain language. This demo uses local sample answers (no external AI API).</p>
+            <div class="chat-messages" id="chatMessages">
+              <div class="msg bot">
+                <div class="msg-avatar">🤖</div>
+                <div class="msg-bubble">
+                  <p>Hi! I'm the PawCover Assistant. I can help you understand pet insurance in simple terms.</p>
+                  <p>Try asking about <strong>waiting periods</strong>, <strong>exclusions</strong>, <strong>how claims work</strong>, or which plan may fit your pet's budget.</p>
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input id="chatInput" type="text" placeholder="Ask a question... e.g., What is a waiting period?" onkeydown="if(event.key==='Enter'){sendChat();}" />
+              <button class="btn btn-primary" onclick="sendChat()">Send</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Suggested questions</h3>
+            <p class="panel-sub">Click one to get a quick answer.</p>
+            <div class="suggestion-list">
+              <button class="suggestion-chip" onclick="askSuggestion('What is a waiting period?')">What is a waiting period?</button>
+              <button class="suggestion-chip" onclick="askSuggestion('What is usually not covered?')">What is usually not covered?</button>
+              <button class="suggestion-chip" onclick="askSuggestion('How do I file a claim?')">How do I file a claim?</button>
+              <button class="suggestion-chip" onclick="askSuggestion('Which plan is best for my dog?')">Which plan is best for my dog?</button>
+              <button class="suggestion-chip" onclick="askSuggestion('What does annual coverage limit mean?')">What does annual coverage limit mean?</button>
+            </div>
+
+            <div class="assistant-context">
+              <h3 class="panel-title" style="font-size:1rem;">Your context</h3>
+              <p class="panel-sub">Used for personalized suggestions in this demo.</p>
+              <div class="context-row"><span>Selected pet</span><strong id="ctxPet">Bruno (Dog, 3 yrs)</strong></div>
+              <div class="context-row"><span>Budget</span><strong id="ctxBudget">Up to ₹1,500/mo</strong></div>
+              <div class="context-row"><span>Priority</span><strong id="ctxPriority">Balanced</strong></div>
+              <div class="mt-20">
+                <button class="btn btn-ghost btn-sm btn-block" onclick="showPage('compare')">Adjust in Compare Plans</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BILLS -->
+      <section class="page" id="page-bills">
+        <div class="section-header">
+          <div>
+            <h2>Veterinary bills</h2>
+            <p>Store and organize vet bills and receipts by pet and date.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBillForm()">+ Add bill</button>
+        </div>
+
+        <div class="grid-4 mb-20">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Total bills (YTD)</span><div class="stat-icon blue">🧾</div></div>
+            <div class="stat-value" id="billTotal">₹8,450</div>
+            <div class="stat-meta">3 saved records</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">This month</span><div class="stat-icon mint">📅</div></div>
+            <div class="stat-value">₹2,200</div>
+            <div class="stat-meta">1 bill</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Dogs</span><div class="stat-icon orange">🐶</div></div>
+            <div class="stat-value">₹6,250</div>
+            <div class="stat-meta">2 bills</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Cats</span><div class="stat-icon blue">🐱</div></div>
+            <div class="stat-value">₹2,200</div>
+            <div class="stat-meta">1 bill</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="toolbar">
+            <div class="field">
+              <label for="billFilterPet">Filter by pet</label>
+              <select id="billFilterPet" onchange="renderBills()">
+                <option value="all">All pets</option>
+                <option value="Bruno">Bruno</option>
+                <option value="Mochi">Mochi</option>
+              </select>
+            </div>
+            <div class="toolbar-spacer"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Pet</th><th>Description</th><th>Clinic</th><th>Amount</th><th>Receipt</th></tr></thead>
+              <tbody id="billsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel mt-20" id="billFormPanel" style="display:none;">
+          <h3 class="panel-title">Add veterinary bill</h3>
+          <p class="panel-sub">Save a bill or receipt for your records.</p>
+          <form id="billForm" onsubmit="saveBill(event)">
+            <div class="form-grid">
+              <div class="field"><label for="billPet">Pet *</label><select id="billPet"><option>Bruno</option><option>Mochi</option></select></div>
+              <div class="field"><label for="billDate">Date *</label><input id="billDate" type="date" required /></div>
+              <div class="field"><label for="billTitle">Description *</label><input id="billTitle" type="text" placeholder="e.g., Vaccination / checkup" required /></div>
+              <div class="field"><label for="billAmount">Amount (₹) *</label><input id="billAmount" type="number" min="0" step="1" placeholder="e.g., 2200" required /></div>
+              <div class="field"><label for="billClinic">Clinic / vendor</label><input id="billClinic" type="text" placeholder="Clinic name" /></div>
+              <div class="field"><label for="billFile">Upload receipt</label><input id="billFile" type="file" accept="image/*,.pdf" /></div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save bill</button>
+              <button type="button" class="btn btn-ghost" onclick="closeBillForm()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <!-- CLAIMS -->
+      <section class="page" id="page-claims">
+        <div class="section-header">
+          <div>
+            <h2>Claims management</h2>
+            <p>Submit claims, upload documents, and track status from submission to approval.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openClaimForm()">+ New claim</button>
+        </div>
+
+        <div class="grid-4 mb-20">
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Submitted</span><div class="stat-icon blue">📤</div></div><div class="stat-value" id="claimsSubmitted">1</div><div class="stat-meta">Awaiting review start</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Under review</span><div class="stat-icon orange">🔎</div></div><div class="stat-value" id="claimsReview">1</div><div class="stat-meta">Being processed</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Approved</span><div class="stat-icon mint">✅</div></div><div class="stat-value" id="claimsApproved">1</div><div class="stat-meta">Ready / settled</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Rejected</span><div class="stat-icon red">!</div></div><div class="stat-value" id="claimsRejected">0</div><div class="stat-meta">No rejections</div></div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Claim history</h3>
+          <p class="panel-sub">Track your insurance claims and update their status.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Claim ID</th><th>Pet</th><th>Type</th><th>Date</th><th>Amount</th><th>Documents</th><th>Status</th></tr></thead>
+              <tbody id="claimsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel mt-20" id="claimFormPanel" style="display:none;">
+          <h3 class="panel-title">Submit a new claim</h3>
+          <p class="panel-sub">Add claim details and supporting documents.</p>
+          <form id="claimForm" onsubmit="saveClaim(event)">
+            <div class="form-grid">
+              <div class="field"><label for="claimPet">Pet *</label><select id="claimPet"><option>Bruno</option><option>Mochi</option></select></div>
+              <div class="field"><label for="claimType">Claim type *</label>
+                <select id="claimType"><option>Accident</option><option>Illness</option><option>Surgery</option><option>Medication</option><option>Other</option></select>
+              </div>
+              <div class="field"><label for="claimDate">Incident/treatment date *</label><input id="claimDate" type="date" required /></div>
+              <div class="field"><label for="claimAmount">Claim amount (₹) *</label><input id="claimAmount" type="number" min="0" step="1" required /></div>
+              <div class="field full"><label for="claimNotes">Notes</label><textarea id="claimNotes" placeholder="Describe the treatment or incident..."></textarea></div>
+              <div class="field full"><label for="claimDocs">Supporting documents</label><input id="claimDocs" type="file" multiple accept="image/*,.pdf" /><div class="field-hint">Upload vet invoice, prescription, or medical report (demo stores file names only).</div></div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit claim</button>
+              <button type="button" class="btn btn-ghost" onclick="closeClaimForm()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- SETTINGS / AUTH -->
+      <section class="page" id="page-settings">
+        <div class="section-header">
+          <div>
+            <h2>Settings & notifications</h2>
+            <p>Manage preferences, reminders, and account details.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3 class="panel-title">Notifications</h3>
+            <p class="panel-sub">Choose what PawCover reminds you about.</p>
+            <div class="settings-list">
+              <div class="setting-row">
+                <div><h4>Policy renewal reminders</h4><p>Get notified before a policy renewal date.</p></div>
+                <button class="toggle on" id="toggleRenewal" onclick="toggleSetting(this)" aria-pressed="true"></button>
+              </div>
+              <div class="setting-row">
+                <div><h4>Claim status updates</h4><p>Alerts when a claim moves to review, approved, or rejected.</p></div>
+                <button class="toggle on" id="toggleClaim" onclick="toggleSetting(this)" aria-pressed="true"></button>
+              </div>
+              <div class="setting-row">
+                <div><h4>Missing document reminders</h4><p>Remind me if a claim is missing supporting documents.</p></div>
+                <button class="toggle on" id="toggleDocs" onclick="toggleSetting(this)" aria-pressed="true"></button>
+              </div>
+              <div class="setting-row">
+                <div><h4>Vet bill reminders</h4><p>Monthly nudge to keep medical expense records up to date.</p></div>
+                <button class="toggle" id="toggleBills" onclick="toggleSetting(this)" aria-pressed="false"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Account</h3>
+            <p class="panel-sub">Local demo account details.</p>
+            <div class="settings-list">
+              <div class="setting-row">
+                <div><h4 id="settingsName">Guest user</h4><p id="settingsEmail">Not signed in</p></div>
+                <button class="btn btn-ghost btn-sm" onclick="showPage('auth')">Manage</button>
+              </div>
+              <div class="setting-row">
+                <div><h4>Theme</h4><p>Light theme (PawCover default). Dark mode planned in Flutter app.</p></div>
+                <span class="badge blue">Light</span>
+              </div>
+              <div class="setting-row">
+                <div><h4>Data & privacy</h4><p>This preview stores demo data in your browser only (localStorage).</p></div>
+                <button class="btn btn-danger btn-sm" onclick="resetDemo()">Reset demo data</button>
+              </div>
+            </div>
+            <div class="compare-note mt-20">
+              <strong>Note:</strong> PawCover is a demo/preview. Insurance plan details shown are sample data and not real insurer offers.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUTH -->
+      <section class="page" id="page-auth">
+        <div class="section-header">
+          <div>
+            <h2>Account access</h2>
+            <p>Sign in or create an account to manage your pets and policies.</p>
+          </div>
+        </div>
+
+        <div class="auth-wrap grid-2">
+          <div class="panel auth-card">
+            <div class="auth-tabs">
+              <button class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">Sign in</button>
+              <button class="auth-tab" id="tabRegister" onclick="switchAuth('register')">Register</button>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+              <div class="form-grid" style="grid-template-columns:1fr;">
+                <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" placeholder="you@example.com" required /></div>
+                <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter password" required /></div>
+              </div>
+              <div id="loginError" class="error-msg" style="margin-top:10px;"></div>
+              <div class="form-actions"><button type="submit" class="btn btn-primary btn-block">Sign in</button></div>
+            </form>
+
+            <form id="registerForm" onsubmit="handleRegister(event)" style="display:none;">
+              <div class="form-grid" style="grid-template-columns:1fr;">
+                <div class="field"><label for="regName">Full name</label><input id="regName" type="text" placeholder="Your name" required /></div>
+                <div class="field"><label for="regEmail">Email</label><input id="regEmail" type="email" placeholder="you@example.com" required /></div>
+                <div class="field"><label for="regPassword">Password</label><input id="regPassword" type="password" placeholder="At least 6 characters" minlength="6" required /></div>
+                <div class="field"><label for="regConfirm">Confirm password</label><input id="regConfirm" type="password" placeholder="Re-enter password" required /></div>
+              </div>
+              <div id="registerError" class="error-msg" style="margin-top:10px;"></div>
+              <div class="form-actions"><button type="submit" class="btn btn-primary btn-block">Create account</button></div>
+            </form>
+
+            <div class="auth-note">Demo only: this preview stores account info locally in your browser. The real PawCover Flutter app will use secure authentication and proper storage.</div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Why create an account?</h3>
+            <p class="panel-sub">Keep your pet insurance life organized.</p>
+            <div class="settings-list">
+              <div class="setting-row"><div><h4>🐾 Save pet profiles</h4><p>Manage multiple dogs and cats with medical history.</p></div></div>
+              <div class="setting-row"><div><h4>⚖️ Get recommendations</h4><p>See plans that fit your pet's age and your budget.</p></div></div>
+              <div class="setting-row"><div><h4>🧾 Track bills & claims</h4><p>Keep documents, expenses, and claim status in one place.</p></div></div>
+              <div class="setting-row"><div><h4>🔔 Renewal reminders</h4><p>Never miss an important policy date.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer style="margin-top:32px; padding:18px 4px 0; color:#8A97A1; font-size:0.8rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid #E8ECEF;">
+        <span><strong style="color:#6A8898;">PawCover</strong> — Your Pet's Health. Our Priority.</span>
+        <span>Localhost preview • Sample data for demonstration</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div><h3 id="modalTitle">Details</h3><p id="modalSub">Information</p></div>
+        <button class="modal-close" onclick="hideModal()" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
